@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Career Recommendation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #D3D3D3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #333;
+    }
+
+    .container {
+      background-color: #fff;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 500px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #1d4350;
+      margin-bottom: 20px;
+    }
+
+    .result {
+      font-size: 20px;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .highlight {
+      font-weight: 600;
+      color: #a43931;
+    }
+
+    button {
+      background-color: #1d4350;
+      color: #fff;
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #1d2c3a;
+    }
+  </style>
+</head>
+<body>
+ <div class="container">
+    
+    
+    <h1>Your Personalized Career Guidance</h1>
+
+    {% if skill_career %}
+  <p class="result">Career Recommendation (Based on Skills): <span class="highlight">{{ skill_career }}</span></p>
+{% endif %}
+
+{% if interest_career %}
+  <p class="result">Career Recommendation (Based on Interest): <span class="highlight">{{ interest_career }}</span></p>
+  <p class="result">Recommended Courses (based on interest for upskilling): <span class="highlight">{{ interest_courses }}</span></p>
+{% endif %}
+
+
+    
+
+
+    
+    <form action="/" method="get">
+      <button type="submit">← Back to Advisor</button>
+    </form>
+  </div>
+</body>
+</html> 
+

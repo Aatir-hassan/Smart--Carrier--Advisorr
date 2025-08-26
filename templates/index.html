@@ -1,0 +1,188 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Career Advisor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <!--<style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(to right, #1d4350, #a43931);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #333;
+    }
+
+    .container {
+      background-color: #fff;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 500px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #1d4350;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-top: 15px;
+    }
+
+    select, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: #1d4350;
+      color: #fff;
+      font-weight: 600;
+      margin-top: 25px;
+      transition: background-color 0.3s ease;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #a43931;
+    }
+  </style>-->
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: #D3D3D3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+      width: 95%;
+      max-width: 600px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2a3f54;
+      font-size: 30px;
+      margin-bottom: 25px;
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-top: 20px;
+      color: #333;
+    }
+
+    select, input[type="text"], button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 8px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      background-color: #f1f1f1;
+      transition: box-shadow 0.2s;
+    }
+
+    select:focus, input[type="text"]:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px #90caf9;
+    }
+
+    button {
+      background-color: #2a3f54;
+      color: white;
+      font-weight: bold;
+      margin-top: 30px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #1d2c3a;
+    }
+
+    .search-container {
+      margin-bottom: 25px;
+    }
+
+    .search-container input[type="text"] {
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  
+  <form action="/search" method="POST" style="position: absolute; top: 30px; right: 50px; display: flex; gap: 5px; align-items:center;">
+    <input type="text" name="search_query" placeholder="enter skills or interests" style="padding: 10px; border-radius: 8px; border: 1px solid #ccc; width: 250px; height:36px; box-sizing:border-box;margin-top :-5px">
+    <button type="submit" style="padding: 8px; background: #1d4350; color: white; border: none; border-radius: 8px;box-sizing:border-box; margin-top :-5px;height:36px;width:70px;">Search</button>
+  </form>
+   
+  
+  <div class="container">
+    <h1>Smart Career Advisor</h1>
+    
+    
+    <form action="/" method="POST">
+      <label for="education">Education</label>
+      <select name="education" id="education" required>
+        {% for edu in education_options %}
+        <option value="{{ edu }}">{{ edu }}</option>
+        {% endfor %}
+      </select>
+
+      <label for="skills">Skills</label>
+      <select name="skills" id="skills" required>
+        {% for skill in skill_options %}
+        <option value="{{ skill }}">{{ skill }}</option>
+        {% endfor %}
+      </select>
+
+      <label for="interest">Interest</label>
+      <select name="interest" id="interest" required>
+        {% for interest in interest_options %}
+        <option value="{{ interest }}">{{ interest }}</option>
+        {% endfor %}
+      </select>
+
+      <button type="submit">Get Career Advice</button>
+    </form>
+   
+
+  </div>
+</body>
+</html> 
+
+
